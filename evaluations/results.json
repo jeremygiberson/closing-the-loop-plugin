@@ -1,0 +1,58 @@
+{
+  "version": "1",
+  "generated_at": "2026-02-27T11:06:21Z",
+  "commit": "dd4150ed369f6d43426c474cbb3d666a06f3a2d8",
+  "plugin_version": "0.0.1",
+  "skills": {
+    "reflect": {
+      "metrics": {
+        "frontmatter": {
+          "description_word_count": 137,
+          "has_trigger_conditions": true,
+          "has_purpose_benefit": true
+        },
+        "structure": {
+          "h1_count": 1,
+          "h2_count": 7,
+          "h3_count": 9,
+          "h4_count": 0,
+          "max_heading_depth": 3,
+          "total_sections": 17,
+          "total_words": 1567,
+          "total_lines": 252,
+          "has_intro_text": false
+        },
+        "specificity": {
+          "file_path_count": 8,
+          "code_block_count": 1,
+          "bullet_point_count": 44,
+          "numbered_list_count": 10,
+          "bold_emphasis_count": 26
+        },
+        "completeness": {
+          "has_when_to_use": true,
+          "has_boundaries_negatives": true,
+          "has_output_locations": true,
+          "has_examples": true,
+          "has_step_by_step_process": true
+        },
+        "consistency": {
+          "mentions_uncertainty_markers": true,
+          "name_matches_directory": true
+        }
+      },
+      "scores": {
+        "frontmatter": 10,
+        "structure": 10,
+        "specificity": 10,
+        "completeness": 10,
+        "consistency": 10
+      },
+      "overall": 10.0
+    }
+  },
+  "summary": {
+    "skills_evaluated": 1,
+    "average_score": 10.0
+  }
+}

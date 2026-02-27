@@ -14,15 +14,34 @@ This is a **Claude Code plugin** called `closing-the-loop`. It provides skills t
 - `hooks/hooks.json` — Hook configurations
 - `commands/` — Slash command definitions
 - `agents/` — Sub-agent definitions
-- `scripts/` — Utility scripts
+- `scripts/` — Utility scripts (Python 3 and Bash)
+- `evaluations/results.json` — Committed skill evaluation baseline (regenerate after skill changes)
+- `docs/plans/` — Implementation plans for future work
+- `docs/conventions/` — Project conventions index
+- `docs/backlog/` — Maintenance backlog items
 
-## Validation
+## Validation & Evaluation
 
 ```bash
 ./scripts/validate-plugin.sh
 ```
 
-This checks for the existence of `.claude-plugin/plugin.json`. Run from the repo root.
+Validates plugin structure (plugin.json fields, frontmatter, component directories) and runs skill quality evaluation. Run from the repo root.
+
+### Skill Evaluation
+
+```bash
+python3 scripts/evaluate-skills.py                        # print results to stdout
+python3 scripts/evaluate-skills.py evaluations/results.json  # also write to file
+```
+
+Evaluates each skill across 5 categories (frontmatter quality, structural completeness, specificity, completeness, consistency) and produces a 0-10 score per category plus a weighted overall. After modifying a skill, regenerate `evaluations/results.json` and commit it — this file serves as the baseline for CI comparison on PRs.
+
+```bash
+python3 scripts/compare-evaluations.py <baseline.json> <current.json>
+```
+
+Compares two evaluation result files and outputs a markdown summary. Used by CI to post PR comments showing score changes.
 
 ## How Skills Work
 
@@ -38,3 +57,5 @@ Each skill lives in `skills/<name>/SKILL.md`. The SKILL.md file uses YAML frontm
 - Skills should specify concrete output locations (file paths, directory structures) rather than vague guidance
 - Mark uncertain knowledge with prefixes: `UNVERIFIED:`, `ASSUMPTION:`, `NEEDS CONFIRMATION:`
 - Plugin name in `plugin.json` uses spaces; marketplace name in `marketplace.json` uses kebab-case
+- Scripts must use Python 3 stdlib only — no pip dependencies. This keeps CI simple (no install step) and matches the existing pattern in `validate-plugin.sh`
+- After modifying any skill, regenerate `evaluations/results.json` and include it in your commit
