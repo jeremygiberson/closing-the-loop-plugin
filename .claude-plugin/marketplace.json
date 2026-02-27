@@ -1,0 +1,13 @@
+{
+  "name": "closing-the-loop plugin",
+  "owner": {
+    "name": "Jeremy Giberson"
+  },
+  "plugins": [
+    {
+      "name": "closing-the-loop",
+      "source": "./",
+      "description": "Skills to pay forward the effort invested in each task back into the project's permanent knowledge base, creating a compounding benefit towards future work."
+    }
+  ]
+}
